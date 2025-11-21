@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Information Form</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #4bcce2;
+            margin: 0;
+            padding: 40px;
+        }
+
+        form {
+            background: rgba(165, 213, 224);
+            width: 550px;
+            margin: auto;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-left: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .invalid {
+            border-color: red !important;
+        }
+
+        .valid {
+            border-color: green !important;
+        }
+
+        input[type="submit"] {
+            background: #0069ff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            padding: 12px;
+        }
+
+        input[type="submit"]:hover {
+            background: #004ec7;
+        }
+    </style>
+</head>
+<body>
+
+  <form id="studentForm">
+    <h2><b>Student Information Form</b></h2>
+
+    <label>Last Name:</label>
+    <input type="text" id="lastname">
+    <p class="error" id="err_lastname"></p>
+
+    <label>First Name:</label>
+    <input type="text" id="firstname">
+    <p class="error" id="err_firstname"></p>
+
+    <label>Middle Name (Optional):</label>
+    <input type="text" id="middlename">
+
+    <label>Course:</label>
+    <select id="course">
+      <option value="">-- Select Course --</option>
+      <option>BSIT</option>
+      <option>BTLED</option>
+      <option>BSBA</option>
+      <option>BSCpE</option>
+    </select>
+    <p class="error" id="err_course"></p>
+
+    <label>Year:</label>
+    <select id="year">
+      <option value="">-- Select Year --</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>4th Year</option>
+    </select>
+    <p class="error" id="err_year"></p>
+
+    <label>Section:</label>
+    <select id="section">
+      <option value="">-- Select Section --</option>
+      <option>A</option>
+      <option>B</option>
+      <option>C</option>
+      <option>D</option>
+    </select>
+    <p class="error" id="err_section"></p>
+
+    <label>Student Number:</label>
+    <input type="text" id="studentnumber">
+    <p class="error" id="err_studentnumber"></p>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob">
+    <p class="error" id="err_dob"></p>
+
+    <label>Complete Address:</label>
+    <input type="text" id="address">
+    <p class="error" id="err_address"></p>
+
+    <label>Contact Number:</label>
+    <input type="text" id="contact">
+    <p class="error" id="err_contact"></p>
+
+    <label>Email:</label>
+    <input type="email" id="email">
+    <p class="error" id="err_email"></p>
+
+    <label>Religion:</label>
+    <input type="text" id="religion">
+    <p class="error" id="err_religion"></p>
+
+    <label>Nationality:</label>
+    <input type="text" id="nationality">
+    <p class="error" id="err_nationality"></p>
+
+    <div class="gender">
+      <label>Gender:</label>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other"> Other
+    </div>
+    <p class="error" id="err_gender"></p>
+
+    <label>Profile Picture:</label>
+    <input type="file" id="profile">
+    <p class="error" id="err_profile"></p>
+
+    <input type="submit" value="Submit">
+    
+  </form>
+
+  <script>
+    $(document).ready(function () {
+
+        function markInvalid(id) {
+            $("#" + id).addClass("invalid").removeClass("valid");
+        }
+
+        function markValid(id) {
+            $("#" + id).addClass("valid").removeClass("invalid");
+        }
+
+        $("#studentForm").on("submit", function (e) {
+
+            $(".error").text("");
+            let valid = true;
+
+            const fields = {
+                lastname: "Last name is required.",
+                firstname: "First name is required.",
+                course: "Please select a course.",
+                year: "Please select a year.",
+                section: "Please select a section.",
+                studentnumber: "Student number is required.",
+                dob: "Date of birth is required.",
+                address: "Address is required.",
+                religion: "Religion is required.",
+                nationality: "Nationality is required."
+            };
+
+            // Required Fields
+            $.each(fields, function(id, message) {
+                const value = $("#" + id).val().trim();
+                if (value === "") {
+                    $("#err_" + id).text(message);
+                    markInvalid(id);
+                    valid = false;
+                } else {
+                    markValid(id);
+                }
+            });
+
+            // Contact Validation
+            const contact = $("#contact").val().trim();
+            if (!/^\d{11}$/.test(contact)) {
+                $("#err_contact").text("Contact must be 11 digits.");
+                markInvalid("contact");
+                valid = false;
+            } else {
+                markValid("contact");
+            }
+
+            // Email Validation
+            const email = $("#email").val().trim();
+            if (!/\S+@\S+\.\S+/.test(email)) {
+                $("#err_email").text("Invalid email format.");
+                markInvalid("email");
+                valid = false;
+            } else {
+                markValid("email");
+            }
+
+            // Gender Validation
+            if (!$("input[name='gender']:checked").val()) {
+                $("#err_gender").text("Please select a gender.");
+                valid = false;
+            }
+
+            // Profile Picture Validation
+            if ($("#profile").val() === "") {
+                $("#err_profile").text("Please upload a profile picture.");
+                markInvalid("profile");
+                valid = false;
+            } else {
+                markValid("profile");
+            }
+
+            if (!valid) {
+                e.preventDefault();
+                return false;
+            }
+
+            alert("Submitted Successfully!");
+            return true;
+        });
+
+    });
+  </script>
+
+</body>
+</html>
